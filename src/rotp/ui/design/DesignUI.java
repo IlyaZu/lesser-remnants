@@ -60,8 +60,8 @@ public class DesignUI extends BasePanel {
     private int helpFrame = 0;
 
     private DesignSlotsPanel designSlotsPanel;
-    DesignSlotPanel[] designPanels = new DesignSlotPanel[ShipDesignLab.MAX_DESIGNS];
-    DesignConfigPanel configPanel;
+    private DesignSlotPanel[] designPanels = new DesignSlotPanel[ShipDesignLab.MAX_DESIGNS];
+    private DesignConfigPanel configPanel;
 
     private int pad = 10;
     private LinearGradientPaint backGradient;
@@ -71,7 +71,7 @@ public class DesignUI extends BasePanel {
     private LinearGradientPaint scrapBackground;
     private LinearGradientPaint createBackground;
     private LinearGradientPaint copyBackground;
-    List<BufferedImage> shipImages = new ArrayList<>();
+    private List<BufferedImage> shipImages = new ArrayList<>();
 
     private Shape hoverTarget;
     private final Rectangle clearButtonArea = new Rectangle();
@@ -127,13 +127,13 @@ public class DesignUI extends BasePanel {
     private final ConfirmScrapUI confirmScrapUI;
     private final ConfirmCreateUI confirmCreateUI;
     
-    BufferedImage shipPaneImg;
+    private BufferedImage shipPaneImg;
 
-    int[] shipCounts;
-    int[] orbitCounts;
-    int[] inTransitCounts;
-    int[] constructionCounts;
-    int shipSlotW = -1;
+    private int[] shipCounts;
+    private int[] orbitCounts;
+    private int[] inTransitCounts;
+    private int[] constructionCounts;
+    private int shipSlotW = -1;
 
     public DesignUI() {
         instance = this;
@@ -662,7 +662,7 @@ public class DesignUI extends BasePanel {
         buttonClick();
         RotPUI.instance().selectMainPanel(pauseNextTurn);
     }
-    class DesignTitlePanel extends BasePanel implements MouseMotionListener, MouseListener {
+    private class DesignTitlePanel extends BasePanel implements MouseMotionListener, MouseListener {
         private static final long serialVersionUID = 1L;
         String titleKey;
         Rectangle hoverBox;
@@ -738,7 +738,7 @@ public class DesignUI extends BasePanel {
                 repaint();
         }
     }
-    class SlotTitlePanel extends BasePanel implements MouseListener, MouseMotionListener {
+    private class SlotTitlePanel extends BasePanel implements MouseListener, MouseMotionListener {
         private static final long serialVersionUID = 1L;
         String titleKey;
         Rectangle hoverBox;
@@ -859,7 +859,7 @@ public class DesignUI extends BasePanel {
                 instance.repaint();
         }
     }
-    final class DesignSlotPanel extends BasePanel implements MouseListener, MouseMotionListener {
+    private final class DesignSlotPanel extends BasePanel implements MouseListener, MouseMotionListener {
         private static final long serialVersionUID = 1L;
         int designNum = 0;
         public DesignSlotPanel(int i) {
@@ -1043,7 +1043,7 @@ public class DesignUI extends BasePanel {
                 repaint();
         }
     }
-    final class DesignSlotsPanel extends BasePanel {
+    private final class DesignSlotsPanel extends BasePanel {
         private static final long serialVersionUID = 1L;
         public DesignSlotsPanel() {
             setBackground(lightBrown);
@@ -1072,7 +1072,7 @@ public class DesignUI extends BasePanel {
             }
         }
     }
-    class ExitDesignButton extends ExitButton {
+    private class ExitDesignButton extends ExitButton {
         private static final long serialVersionUID = 1L;
         public ExitDesignButton(int w, int h, int vMargin, int hMargin) {
             super(w, h, vMargin, hMargin);
@@ -1083,7 +1083,7 @@ public class DesignUI extends BasePanel {
             exit(true);
         }
     }
-    final class DesignConfigPanel extends BasePanel implements MouseListener, MouseMotionListener, MouseWheelListener {
+    private final class DesignConfigPanel extends BasePanel implements MouseListener, MouseMotionListener, MouseWheelListener {
         private static final long serialVersionUID = 1L;
         int shipW = 0;
         int shipH = 0;
