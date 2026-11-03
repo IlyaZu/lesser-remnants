@@ -32,12 +32,10 @@ import rotp.ui.game.HelpUI;
 import rotp.ui.main.SystemPanel;
 import rotp.util.AnimationManager;
 import rotp.util.ImageColorizer;
-import rotp.util.Palette;
 
 public class DesignUI extends BasePanel {
     private static final long serialVersionUID = 1L;
     public static DesignUI instance;
-    static Palette palette;
 
     private static final Color lightBrown = new Color(178,124,87);
     private static final Color brown = new Color(110,79,56);
@@ -135,16 +133,12 @@ public class DesignUI extends BasePanel {
     int[] orbitCounts;
     int[] inTransitCounts;
     int[] constructionCounts;
-    int displayShipW = -1;
-    int displayShipH = -1;
     int shipSlotW = -1;
 
     public DesignUI() {
         instance = this;
         pad = s10;
-        palette = Palette.named("Brown");
         initModel();
-        // must be created after palette is set
         computerSelectionUI = new DesignComputerSelectionUI();
         shieldSelectionUI     = new DesignShieldSelectionUI();
         ecmSelectionUI           = new DesignEcmSelectionUI();
