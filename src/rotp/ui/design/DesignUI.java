@@ -1283,16 +1283,17 @@ public class DesignUI extends BasePanel {
             int y1 = y0+rowH+s15;
             drawString(g,text("SHIP_DESIGN_SIZE_LABEL"), x1, y1);
             int y2 = y1+rowH+s10;
+            drawString(g,text("SHIP_DESIGN_COST_LABEL"), x1, y2);
             int y3 = y2+rowH;
-            drawString(g,text("SHIP_DESIGN_SPEED_LABEL"), x1, y3);
-            int y4 = y3+rowH;
-            drawString(g,text("SHIP_DESIGN_COST_LABEL"), x1, y4);
-            int y5 = y4+rowH;
-            drawString(g,text("SHIP_DESIGN_TOTAL_SPACE_LABEL"), x1, y5);
-            int y6 = y5+rowH;
             if (des.availableSpace() < 0)
                 g.setColor(errorRedC);
-            drawString(g,text("SHIP_DESIGN_AVAIL_SPACE_LABEL"), x1, y6);
+            drawString(g,text("SHIP_DESIGN_AVAIL_SPACE_LABEL"), x1, y3);
+            g.setColor(Color.black);
+            int y4 = y3+rowH;
+            drawString(g,text("SHIP_DESIGN_TOTAL_SPACE_LABEL"), x1, y4);
+            int y5 = y4+rowH;
+            int y6 = y5+rowH;
+            drawString(g,text("SHIP_DESIGN_SPEED_LABEL"), x1, y6);
             
             if (!des.active())
                 drawColorOptions(g, x1, y6, w-s20, rowH);
@@ -1350,29 +1351,30 @@ public class DesignUI extends BasePanel {
             g.setColor(darkestBrown);
             g.setFont(narrowFont(17));
            
-            String str = text("SHIP_DESIGN_SPEED_VALUE", (int)des.warpSpeed());
-            sw = g.getFontMetrics().stringWidth(str);
-            drawString(g,str, x2-s20-sw, y3);
             des.recalculateCost();
-            str = text("SHIP_DESIGN_COST_VALUE", (int)des.cost());
+            String str = text("SHIP_DESIGN_COST_VALUE", (int)des.cost());
             sw = g.getFontMetrics().stringWidth(str);
-            drawString(g,str, x2-s20-sw, y4);
-            str = ""+ (int)des.spaceUsed();
-            sw = g.getFontMetrics().stringWidth(str);
-            drawString(g,str, x2-s20-sw, y5);
+            drawString(g,str, x2-s20-sw, y2);
             str = "" + (int)Math.floor(des.availableSpace());
             sw = g.getFontMetrics().stringWidth(str);
             if (des.availableSpace() < 0)
                 g.setColor(errorRedC);
+            drawString(g,str, x2-s20-sw, y3);
+            g.setColor(darkestBrown);
+            str = ""+ (int)des.spaceUsed();
+            sw = g.getFontMetrics().stringWidth(str);
+            drawString(g,str, x2-s20-sw, y4);
+            str = text("SHIP_DESIGN_SPEED_VALUE", (int)des.warpSpeed());
+            sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x2-s20-sw, y6);
 
             // right side
             g.setColor(Color.black);
             g.setFont(narrowFont(17));
             drawString(g,text("SHIP_DESIGN_HIT_POINTS_LABEL"), x2+s10, y2);
-            drawString(g,text("SHIP_DESIGN_MISSILE_DEF_LABEL"), x2+s10, y3);
+            drawString(g,text("SHIP_DESIGN_ATTACK_LEVEL_LABEL"), x2+s10, y3);
             drawString(g,text("SHIP_DESIGN_BEAM_DEF_LABEL"), x2+s10, y4);
-            drawString(g,text("SHIP_DESIGN_ATTACK_LEVEL_LABEL"), x2+s10, y5);
+            drawString(g,text("SHIP_DESIGN_MISSILE_DEF_LABEL"), x2+s10, y5);
             drawString(g,text("SHIP_DESIGN_COMBAT_SPEED_LABEL"), x2+s10, y6);
 
             // draw right side values
@@ -1382,13 +1384,13 @@ public class DesignUI extends BasePanel {
             str = ""+(int)des.hits();
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x3-sw, y2);
-            str = ""+des.missileDefense();
+            str = ""+ des.attackLevel();
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x3-sw, y3);
             str = ""+des.beamDefense();
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x3-sw, y4);
-            str = ""+ des.attackLevel();
+            str = ""+des.missileDefense();
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x3-sw, y5);
             str = ""+ des.combatSpeed();
