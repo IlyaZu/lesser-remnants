@@ -1283,7 +1283,6 @@ public class DesignUI extends BasePanel {
             int y1 = y0+rowH+s15;
             drawString(g,text("SHIP_DESIGN_SIZE_LABEL"), x1, y1);
             int y2 = y1+rowH+s10;
-            drawString(g,text("SHIP_DESIGN_RANGE_LABEL"), x1, y2);
             int y3 = y2+rowH;
             drawString(g,text("SHIP_DESIGN_SPEED_LABEL"), x1, y3);
             int y4 = y3+rowH;
@@ -1351,10 +1350,7 @@ public class DesignUI extends BasePanel {
             g.setColor(darkestBrown);
             g.setFont(narrowFont(17));
            
-            String str = player().tech().topFuelRangeTech().unlimited ? text("SHIP_DESIGN_RANGE_UNLIMITED") : text("SHIP_DESIGN_RANGE_VALUE", (int)des.range());
-            sw = g.getFontMetrics().stringWidth(str);
-            drawString(g,str, x2-s20-sw, y2);
-            str = text("SHIP_DESIGN_SPEED_VALUE", (int)des.warpSpeed());
+            String str = text("SHIP_DESIGN_SPEED_VALUE", (int)des.warpSpeed());
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x2-s20-sw, y3);
             des.recalculateCost();
