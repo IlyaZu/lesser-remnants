@@ -1,5 +1,6 @@
 /*
  * Copyright 2015-2020 Ray Fowler
+ * Modifications Copyright 2026 Ilya Zushinskiy
  * 
  * Licensed under the GNU General Public License, Version 3 (the "License");
  * you may not use this file except in compliance with the License.
@@ -39,8 +40,8 @@ public final class ConfirmCreateUI extends BasePanel implements KeyListener, Mou
     private static final Color brownMidC = new Color(93,70,48);
     private static final Color textBackC = new Color(178,124,87);
 
-    final static String CANCEL_ACTION = "cancel-input";
-    final static String ACCEPT_ACTION = "accept-input";
+    private final static String CANCEL_ACTION = "cancel-input";
+    private final static String ACCEPT_ACTION = "accept-input";
 
     private LinearGradientPaint cancelBackground;
     private LinearGradientPaint createBackground;
@@ -52,8 +53,8 @@ public final class ConfirmCreateUI extends BasePanel implements KeyListener, Mou
     private BaseTextField nameField;
 
     public boolean renamingOnly = false;
-    boolean setNameBounds = true;
-    int keystrokeCount = 0;
+    private boolean setNameBounds = true;
+    private int keystrokeCount = 0;
 
     public ConfirmCreateUI() {
         setOpaque(true);
