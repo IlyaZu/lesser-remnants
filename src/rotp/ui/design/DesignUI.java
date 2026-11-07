@@ -63,7 +63,6 @@ public class DesignUI extends BasePanel {
     private DesignSlotPanel[] designPanels = new DesignSlotPanel[ShipDesignLab.MAX_DESIGNS];
     private DesignConfigPanel configPanel;
 
-    private int pad = 10;
     private LinearGradientPaint backGradient;
     private LinearGradientPaint configGradient;
     private LinearGradientPaint clearBackground;
@@ -137,7 +136,6 @@ public class DesignUI extends BasePanel {
 
     public DesignUI() {
         instance = this;
-        pad = s10;
         initModel();
         computerSelectionUI = new DesignComputerSelectionUI();
         shieldSelectionUI     = new DesignShieldSelectionUI();
@@ -193,6 +191,7 @@ public class DesignUI extends BasePanel {
         int rightPaneW = scaled(250);
 
         setBackground(Color.black);
+        int pad = s10;
         Border emptyBorder = newEmptyBorder(0, 8, pad, pad);
         setBorder(emptyBorder);
 
