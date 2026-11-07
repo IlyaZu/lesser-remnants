@@ -59,9 +59,9 @@ public class DesignUI extends BasePanel {
     private int selectedSlot = 0;
     private int helpFrame = 0;
 
-    private DesignSlotsPanel designSlotsPanel;
-    private DesignSlotPanel[] designPanels = new DesignSlotPanel[ShipDesignLab.MAX_DESIGNS];
-    private DesignConfigPanel configPanel;
+    private final DesignSlotsPanel designSlotsPanel;
+    private final DesignSlotPanel[] designPanels = new DesignSlotPanel[ShipDesignLab.MAX_DESIGNS];
+    private final DesignConfigPanel configPanel;
 
     private LinearGradientPaint backGradient;
     private LinearGradientPaint configGradient;
@@ -136,7 +136,43 @@ public class DesignUI extends BasePanel {
 
     public DesignUI() {
         instance = this;
-        initModel();
+        
+        int rightPaneW = scaled(250);
+
+        setBackground(Color.black);
+        int pad = s10;
+        Border emptyBorder = newEmptyBorder(0, 8, pad, pad);
+        setBorder(emptyBorder);
+
+        // create center panel
+        DesignTitlePanel titlePanel = new DesignTitlePanel(this, "SHIP_DESIGN_TITLE");
+        configPanel = new DesignConfigPanel();
+        BasePanel mainPanel = new BasePanel();
+        mainPanel.setOpaque(false);
+        mainPanel.setBorder(newEmptyBorder(10,0,0,0));
+        mainPanel.setLayout(new BorderLayout(0, s5));
+        mainPanel.add(titlePanel, BorderLayout.NORTH);
+        mainPanel.add(configPanel, BorderLayout.CENTER);
+
+        // create design slot panel on right side of UI
+        designSlotsPanel = new DesignSlotsPanel();
+
+        SlotTitlePanel slotsTitlePanel = new SlotTitlePanel("SHIP_DESIGN_SLOTS");
+        BasePanel rightPanel = new BasePanel();
+        rightPanel.setPreferredSize(new Dimension(rightPaneW, getHeight()));
+        rightPanel.setBorder(newEmptyBorder(10,0,0,0));
+        rightPanel.setOpaque(false);
+        rightPanel.setLayout(new BorderLayout(0, s5));
+        rightPanel.add(slotsTitlePanel, BorderLayout.NORTH);
+        rightPanel.add(designSlotsPanel, BorderLayout.CENTER);
+        rightPanel.add(new ExitDesignButton(getWidth(), s60, s10, s2), BorderLayout.SOUTH);
+
+        BorderLayout layout0 = new BorderLayout();
+        layout0.setHgap(pad);
+        setLayout(layout0);
+        add(mainPanel, BorderLayout.CENTER);
+        add(rightPanel, BorderLayout.EAST);
+        
         computerSelectionUI = new DesignComputerSelectionUI();
         shieldSelectionUI     = new DesignShieldSelectionUI();
         ecmSelectionUI           = new DesignEcmSelectionUI();
@@ -186,43 +222,6 @@ public class DesignUI extends BasePanel {
         if (animationCount() % 3 != 0)
             return;
         configPanel.animate();
-    }
-    private void initModel() {
-        int rightPaneW = scaled(250);
-
-        setBackground(Color.black);
-        int pad = s10;
-        Border emptyBorder = newEmptyBorder(0, 8, pad, pad);
-        setBorder(emptyBorder);
-
-        // create center panel
-        DesignTitlePanel titlePanel = new DesignTitlePanel(this, "SHIP_DESIGN_TITLE");
-        configPanel = new DesignConfigPanel();
-        BasePanel mainPanel = new BasePanel();
-        mainPanel.setOpaque(false);
-        mainPanel.setBorder(newEmptyBorder(10,0,0,0));
-        mainPanel.setLayout(new BorderLayout(0, s5));
-        mainPanel.add(titlePanel, BorderLayout.NORTH);
-        mainPanel.add(configPanel, BorderLayout.CENTER);
-
-        // create design slot panel on right side of UI
-        designSlotsPanel = new DesignSlotsPanel();
-
-        SlotTitlePanel slotsTitlePanel = new SlotTitlePanel("SHIP_DESIGN_SLOTS");
-        BasePanel rightPanel = new BasePanel();
-        rightPanel.setPreferredSize(new Dimension(rightPaneW, getHeight()));
-        rightPanel.setBorder(newEmptyBorder(10,0,0,0));
-        rightPanel.setOpaque(false);
-        rightPanel.setLayout(new BorderLayout(0, s5));
-        rightPanel.add(slotsTitlePanel, BorderLayout.NORTH);
-        rightPanel.add(designSlotsPanel, BorderLayout.CENTER);
-        rightPanel.add(new ExitDesignButton(getWidth(), s60, s10, s2), BorderLayout.SOUTH);
-
-        BorderLayout layout0 = new BorderLayout();
-        layout0.setHgap(pad);
-        setLayout(layout0);
-        add(mainPanel, BorderLayout.CENTER);
-        add(rightPanel, BorderLayout.EAST);
     }
     @Override
     public void cancelHelp() {
