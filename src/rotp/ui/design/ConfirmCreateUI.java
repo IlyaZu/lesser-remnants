@@ -96,13 +96,13 @@ public final class ConfirmCreateUI extends BasePanel implements KeyListener, Mou
         
         // draw border
         int dlgH = scaled(DIALOG_H);
-        List<String> amtLines = null; 
+        List<String> amtLines = null;
         // extra descriptive text for deploy, so window may need to be taller
         if (!renamingOnly) {
             g.setFont(narrowFont(16));
             String descString = text("SHIP_DESIGN_DEPLOY_DESC");
             amtLines = wrappedLines(g, descString,  w0);
-            dlgH = scaled(DIALOG_H)+(amtLines.size()*s16);        
+            dlgH = scaled(DIALOG_H)+(amtLines.size()*s16);
         }
         
         int dlgX = (w-dlgW)/2;
@@ -320,8 +320,8 @@ public final class ConfirmCreateUI extends BasePanel implements KeyListener, Mou
         else if (createButtonArea.contains(x,y))
             hoverTarget = createButtonArea;
             
-        if (prevHover != hoverTarget) 
-            repaint();  
+        if (prevHover != hoverTarget)
+            repaint();
     }
     class CreateAction extends AbstractAction {
         private static final long serialVersionUID = 1L;
