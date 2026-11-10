@@ -1,6 +1,6 @@
 /*
  * Copyright 2015-2020 Ray Fowler
- * Modifications Copyright 2024 Ilya Zushinskiy
+ * Modifications Copyright 2024-2026 Ilya Zushinskiy
  * 
  * Licensed under the GNU General Public License, Version 3 (the "License");
  * you may not use this file except in compliance with the License.
@@ -47,8 +47,11 @@ public final class ConfirmScrapUI extends BasePanel implements MouseListener, Mo
     private final Rectangle scrapButtonArea = new Rectangle();
 
     private ShipDesign targetDesign;
+    
+    private final DesignUI designUI;
 
-    public ConfirmScrapUI() {
+    public ConfirmScrapUI(DesignUI designUI) {
+        this.designUI = designUI;
         setOpaque(false);
         addMouseListener(this);
         addMouseMotionListener(this);
@@ -202,7 +205,7 @@ public final class ConfirmScrapUI extends BasePanel implements MouseListener, Mo
         // mark the player's empire economic stats to be
         // recalculated since ship maint costs may change
         player().recalcPlanetaryProduction();
-        DesignUI.instance.init();
+        designUI.init();
         hoverTarget = null;
         disableGlassPane();
     }
