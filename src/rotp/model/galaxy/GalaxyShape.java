@@ -47,7 +47,6 @@ public abstract class GalaxyShape implements Base, Serializable {
     
     protected abstract int galaxyWidthLY(int numStars);
     protected abstract int galaxyHeightLY(int numStars);
-    public abstract void setRandom(Point.Float p);
     public abstract boolean valid(float x, float y);
     public abstract float maxScaleAdj();
 
@@ -132,6 +131,13 @@ public abstract class GalaxyShape implements Base, Serializable {
             setRandom(p);
         
         return p;
+    }
+    public void setRandom(Point.Float pt) {
+        pt.x = randomLocation(width(), EDGE_BUFFER);
+        pt.y = randomLocation(height(), EDGE_BUFFER);
+    }
+    private float randomLocation(float max, float buff) {
+        return buff + (random() * (max-buff-buff));
     }
     private void addSystem(Point.Float pt) {
         x[num] = pt.x;
