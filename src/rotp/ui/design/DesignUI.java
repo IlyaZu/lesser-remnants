@@ -35,7 +35,6 @@ import rotp.util.ImageColorizer;
 
 public class DesignUI extends BasePanel {
     private static final long serialVersionUID = 1L;
-    public static DesignUI instance;
 
     private static final Color lightBrown = new Color(178,124,87);
     private static final Color brown = new Color(110,79,56);
@@ -135,8 +134,6 @@ public class DesignUI extends BasePanel {
     private int shipSlotW = -1;
 
     public DesignUI() {
-        instance = this;
-        
         int rightPaneW = scaled(250);
 
         setBackground(Color.black);
@@ -181,8 +178,8 @@ public class DesignUI extends BasePanel {
         maneuverSelectionUI = new DesignManeuverSelectionUI();
         weaponSelectionUI     = new DesignWeaponSelectionUI();
         specialSelectionUI   = new DesignSpecialSelectionUI();
-        confirmScrapUI   = new ConfirmScrapUI();
-        confirmCreateUI   = new ConfirmCreateUI();
+        confirmScrapUI   = new ConfirmScrapUI(this);
+        confirmCreateUI   = new ConfirmCreateUI(this);
         for (int i=0;i<copyButtonArea.length;i++)
             copyButtonArea[i] = new Rectangle();
         for (int i=0;i<weaponFieldArea.length;i++) {
@@ -826,14 +823,14 @@ public class DesignUI extends BasePanel {
                 softClick();
                 configPanel.shipDesign().copyFrom(player().shipLab().prototypeDesign());
                 configPanel.loadShipImages();
-                instance.repaint();
+                DesignUI.this.repaint();
                 return;
             }
             else if (hoverBox == prototypeBox) {
                 selectedSlot = -1;
                 softClick();
                 configPanel.loadShipImages();
-                instance.repaint();
+                DesignUI.this.repaint();
             }
         }
         @Override
@@ -854,7 +851,7 @@ public class DesignUI extends BasePanel {
                 hoverBox = prototypeBox;
             
             if (hoverBox != prevHover)
-                instance.repaint();
+                DesignUI.this.repaint();
         }
     }
     private final class DesignSlotPanel extends BasePanel implements MouseListener, MouseMotionListener {
@@ -1006,14 +1003,14 @@ public class DesignUI extends BasePanel {
                 softClick();
                 configPanel.shipDesign().copyFrom(slotDesign());
                 configPanel.loadShipImages();
-                instance.repaint();
+                DesignUI.this.repaint();
                 return;
             }
             if (selectedSlot != designNum) {
                 softClick();
                 selectedSlot = designNum;
                 configPanel.loadShipImages();
-                instance.repaint();
+                DesignUI.this.repaint();
             }
 
         }

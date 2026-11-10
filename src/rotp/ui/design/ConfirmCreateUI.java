@@ -55,8 +55,11 @@ public final class ConfirmCreateUI extends BasePanel implements KeyListener, Mou
     public boolean renamingOnly = false;
     private boolean setNameBounds = true;
     private int keystrokeCount = 0;
+    
+    private final DesignUI designUI;
 
-    public ConfirmCreateUI() {
+    public ConfirmCreateUI(DesignUI designUI) {
+        this.designUI = designUI;
         setOpaque(true);
         initTextFields();
         add(nameField);
@@ -77,7 +80,7 @@ public final class ConfirmCreateUI extends BasePanel implements KeyListener, Mou
         Graphics2D g = (Graphics2D) g0;
         super.paintComponent(g);
         
-        DesignUI.instance.paint(g0);
+        designUI.paint(g0);
         nameField.requestFocus();
         int w = getWidth();
         int h = getHeight();
