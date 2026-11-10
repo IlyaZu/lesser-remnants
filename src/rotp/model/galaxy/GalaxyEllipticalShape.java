@@ -16,7 +16,6 @@
  */
 package rotp.model.galaxy;
 
-import java.awt.Point;
 import java.awt.Shape;
 import java.awt.geom.Ellipse2D;
 import rotp.model.game.IGameOptions;
@@ -50,16 +49,8 @@ public class GalaxyEllipticalShape extends GalaxyShape {
         return (int) (Math.sqrt(numStars*sizeFactor(opts.selectedGalaxySize())));
     }
     @Override
-    public void setRandom(Point.Float pt) {
-        pt.x = randomLocation(width(), EDGE_BUFFER);
-        pt.y = randomLocation(height(), EDGE_BUFFER);
-    }
-    @Override
     public boolean valid(float x, float y) {
         return ellipse.contains(x, y);
-    }
-    private float randomLocation(float max, float buff) {
-        return buff + (random() * (max-buff-buff));
     }
     private float sizeFactor(String size) {
         int sizeFactor = switch (size) {

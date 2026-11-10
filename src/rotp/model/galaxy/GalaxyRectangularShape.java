@@ -16,7 +16,6 @@
  */
 package rotp.model.galaxy;
 
-import java.awt.Point;
 import rotp.model.game.IGameOptions;
 
 public class GalaxyRectangularShape extends GalaxyShape {
@@ -37,11 +36,6 @@ public class GalaxyRectangularShape extends GalaxyShape {
         return (int) (Math.sqrt(3.0/4.0*numStars*sizeFactor(opts.selectedGalaxySize())));
     }
     @Override
-    public void setRandom(Point.Float pt) {
-        pt.x = randomLocation(width(), EDGE_BUFFER);
-        pt.y = randomLocation(height(), EDGE_BUFFER);
-    }
-    @Override
     public boolean valid(float x, float y) {
         float buff = EDGE_BUFFER;
         if (x > (width()-buff))
@@ -53,9 +47,6 @@ public class GalaxyRectangularShape extends GalaxyShape {
         if (y < buff)
             return false;
         return true;
-    }
-    private float randomLocation(float max, float buff) {
-        return buff + (random() * (max-buff-buff));
     }
     private float sizeFactor(String size) {
         int sizeFactor = switch (size) {
