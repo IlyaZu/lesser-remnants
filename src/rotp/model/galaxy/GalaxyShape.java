@@ -35,7 +35,6 @@ public abstract class GalaxyShape implements Base, Serializable {
     private float[] y;
     private int width = 0;
     private int height = 0;
-    private int maxStars = 0;
     private int num = 0;
     private int homeStars = 0;
     private int genAttempt = 0;
@@ -63,11 +62,10 @@ public abstract class GalaxyShape implements Base, Serializable {
     public int genAttempt()                   { return genAttempt; }
 
     public void init(int numStars) {
-        maxStars = numStars;
         width = galaxyWidthLY(numStars) + (2 * EDGE_BUFFER);
         height = galaxyHeightLY(numStars) + (2 * EDGE_BUFFER);
-        x = new float[maxStars];
-        y = new float[maxStars];
+        x = new float[numStars];
+        y = new float[numStars];
     }
     public void generate(int numEmpires, int numStars) {
         genAttempt = 0;
@@ -83,7 +81,7 @@ public abstract class GalaxyShape implements Base, Serializable {
         // of 6 ly... this means that it will not increase until there is at least a 12:1
         // ratio. However, the minimum buffer will never exceed the "MAX_MIN", to ensure that
         // massive maps don't always GUARANTEE hundreds of light-years of space to expand uncontested
-        empireBuffer = min(maxMinEmpireBuffer, max(minEmpireBuffer, (maxStars/(numEmpires*2))));
+        empireBuffer = min(maxMinEmpireBuffer, max(minEmpireBuffer, (numStars/(numEmpires*2))));
         // Orion buffer is 50% greater with minimum of 8 ly.
         orionBuffer = max(minOrionBuffer, empireBuffer*3/2);
 
@@ -105,7 +103,7 @@ public abstract class GalaxyShape implements Base, Serializable {
         }
 
         // add other systems to fill out galaxy
-        addUncolonizedSystems();
+        addUncolonizedSystems(numStars);
     }
     private Point.Float addOrion() {
         Point.Float pt = new Point.Float();
@@ -113,7 +111,7 @@ public abstract class GalaxyShape implements Base, Serializable {
         addSystem(pt);
         return pt;
     }
-    private int addUncolonizedSystems() {
+    private int addUncolonizedSystems(int maxStars) {
         int maxAttempts = maxStars * 10;
         
         // we've already generated 3 stars for every empire so reduce their
