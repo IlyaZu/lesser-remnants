@@ -25,7 +25,7 @@ import rotp.ui.combat.ShipBattleUI;
 
 public final class TechMissileWeapon extends Tech {
     public int baseMissileCost;
-    public String imageKey = "";
+    private String imageKey = "";
     private int damage = 0;
     public float speed = 1;
     public float speed2 = 1;

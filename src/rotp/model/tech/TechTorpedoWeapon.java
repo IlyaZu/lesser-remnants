@@ -20,7 +20,7 @@ import rotp.model.empires.Empire;
 import rotp.model.ships.ShipWeaponTorpedo;
 
 public final class TechTorpedoWeapon extends Tech {
-    public String imageKey = "";
+    private String imageKey = "";
     private int damage = 0;
     public float speed = 1;
     public int computer = 0;
