@@ -16,7 +16,6 @@
  */
 package rotp.model.tech;
 
-import rotp.model.colony.MissileBaseMissileShield;
 import rotp.model.empires.Empire;
 import rotp.model.ships.ShipDesign;
 import rotp.model.ships.ShipSpecialMissileShield;
@@ -24,12 +23,11 @@ import rotp.model.ships.ShipSpecialMissileShield;
 public final class TechMissileShield extends Tech {
     public float baseBlockPct;
     public float baseBlockAdjPerLevel;
-    public MissileBaseMissileShield baseMissileShield;
+    public int baseMissileShieldCost = 0;
 
     public TechMissileShield (int lv, int seq, boolean b, TechCategory c) {
         super(Tech.MISSILE_SHIELD, seq, lv, c, "MISSDEF_");
         free = b;
-        baseMissileShield = new MissileBaseMissileShield(this);
         baseBlockAdjPerLevel = .01f;
         switch(typeSeq) {
             case 0: baseBlockPct = .40f; iconFilename = "TECH_MISSILE_SHIELD_01"; break;

@@ -16,77 +16,75 @@
  */
 package rotp.model.tech;
 
-import rotp.model.colony.MissileBaseComputer;
 import rotp.model.empires.Empire;
 import rotp.model.ships.ShipComputer;
 import rotp.model.ships.ShipDesign;
 
 public final class TechBattleComputer extends Tech {
     public int mark;
-    public MissileBaseComputer baseComputer;
+    public int baseComputerCost;
 
     public TechBattleComputer (int lv, int seq, boolean b, TechCategory c) {
         super(Tech.BATTLE_COMPUTER, seq, lv, c, "COMPUTER_");
         free = b;
-        baseComputer = new MissileBaseComputer(this);
 
         switch(typeSeq) {
                 case 0:
                 mark = 0;
-                baseComputer.baseCost(0);
+                baseComputerCost = 0;
                 break;
             case 1:
                 mark = 1;
-                baseComputer.baseCost(61);
+                baseComputerCost = 61;
                 break;
             case 2:
                 mark = 2;
-                baseComputer.baseCost(73);
+                baseComputerCost = 73;
                 iconFilename = "TECH_BATTLE_COMPUTER_02";
                 break;
             case 3:
                 mark = 3;
-                baseComputer.baseCost(86);
+                baseComputerCost = 86;
                 iconFilename = "TECH_BATTLE_COMPUTER_03";
                 break;
             case 4:
                 mark = 4;
-                baseComputer.baseCost(99);
+                baseComputerCost = 99;
                 iconFilename = "TECH_BATTLE_COMPUTER_04";
                 break;
             case 5:
                 mark = 5;
-                baseComputer.baseCost(111);
+                baseComputerCost = 111;
                 iconFilename = "TECH_BATTLE_COMPUTER_05";
                 break;
             case 6:
                 mark = 6;
-                baseComputer.baseCost(124);
+                baseComputerCost = 124;
                 iconFilename = "TECH_BATTLE_COMPUTER_06";
                 break;
             case 7:
                 mark = 7;
-                baseComputer.baseCost(136);
+                baseComputerCost = 136;
                 iconFilename = "TECH_BATTLE_COMPUTER_07";
                 break;
             case 8:
                 mark = 8;
-                baseComputer.baseCost(149);
+                baseComputerCost = 149;
                 iconFilename = "TECH_BATTLE_COMPUTER_08";
                 break;
             case 9:
                 mark = 9;
-                baseComputer.baseCost(162);
+                baseComputerCost = 162;
                 iconFilename = "TECH_BATTLE_COMPUTER_09";
                 break;
             case 10:
                 mark = 10;
-                baseComputer.baseCost(174);
+                baseComputerCost = 174;
                 iconFilename = "TECH_BATTLE_COMPUTER_10";
                 break;
             case 11:
                 mark = 11;
-                baseComputer.baseCost(187);
+                baseComputerCost = 187;
                 iconFilename = "TECH_BATTLE_COMPUTER_11";
                 break;
         }

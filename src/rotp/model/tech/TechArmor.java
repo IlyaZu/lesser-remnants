@@ -16,7 +16,6 @@
  */
 package rotp.model.tech;
 
-import rotp.model.colony.MissileBaseArmor;
 import rotp.model.empires.Empire;
 import rotp.model.ships.ShipArmor;
 import rotp.model.ships.ShipDesign;
@@ -25,60 +24,59 @@ public final class TechArmor extends Tech {
     public float hitsAdj;
     public int groundAttackBonus;
     public int transportHP;
-    public MissileBaseArmor baseArmor;
+    public int baseArmorCost;
 
     public TechArmor (int lv, int seq, boolean b, TechCategory c) {
         super(Tech.ARMOR, seq, lv, c, "ARMOR_");
         free = b;
-        baseArmor = new MissileBaseArmor(this);
 
         switch(typeSeq) {
             case 0:
                 hitsAdj = 1;
                 groundAttackBonus = 0;
                 transportHP = 15;
-                baseArmor.baseCost(0);
+                baseArmorCost = 0;
                 break;
             case 1:
                 hitsAdj = 1.5f;
                 groundAttackBonus = 5;
                 transportHP = 22;
-                baseArmor.baseCost(36);
+                baseArmorCost = 36;
                 iconFilename = "TECH_ARMOR_DURALLOY";
                 break;
             case 2:
                 hitsAdj = 2;
                 groundAttackBonus = 10;
                 transportHP = 30;
-                baseArmor.baseCost(60);
+                baseArmorCost = 60;
                 iconFilename = "TECH_ARMOR_ZORTRIUM";
                 break;
             case 3:
                 hitsAdj = 2.5f;
                 groundAttackBonus = 15;
                 transportHP = 37;
-                baseArmor.baseCost(90);
+                baseArmorCost = 90;
                 iconFilename = "TECH_ARMOR_ANDRIUM";
                 break;
             case 4:
                 hitsAdj = 3;
                 groundAttackBonus = 20;
                 transportHP = 45;
-                baseArmor.baseCost(120);
+                baseArmorCost = 120;
                 iconFilename = "TECH_ARMOR_TRITANIUM";
                 break;
             case 5:
                 hitsAdj = 3.5f;
                 groundAttackBonus = 25;
                 transportHP = 52;
-                baseArmor.baseCost(150);
+                baseArmorCost = 150;
                 iconFilename = "TECH_ARMOR_ADAMANTIUM";
                 break;
             case 6:
                 hitsAdj = 4;
                 groundAttackBonus = 30;
                 transportHP = 60;
-                baseArmor.baseCost(180);
+                baseArmorCost = 180;
                 iconFilename = "TECH_ARMOR_NEUTRONIUM";
                 break;
         }
