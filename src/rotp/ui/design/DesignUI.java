@@ -1285,7 +1285,6 @@ public class DesignUI extends BasePanel {
             drawString(g,text("SHIP_DESIGN_AVAIL_SPACE_LABEL"), x1, y3);
             g.setColor(Color.black);
             int y4 = y3+rowH;
-            drawString(g,text("SHIP_DESIGN_TOTAL_SPACE_LABEL"), x1, y4);
             int y5 = y4+rowH;
             int y6 = y5+rowH;
             drawString(g,text("SHIP_DESIGN_SPEED_LABEL"), x1, y6);
@@ -1356,9 +1355,6 @@ public class DesignUI extends BasePanel {
                 g.setColor(errorRedC);
             drawString(g,str, x2-s20-sw, y3);
             g.setColor(darkestBrown);
-            str = ""+ (int)des.spaceUsed();
-            sw = g.getFontMetrics().stringWidth(str);
-            drawString(g,str, x2-s20-sw, y4);
             str = text("SHIP_DESIGN_SPEED_VALUE", (int)des.warpSpeed());
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x2-s20-sw, y6);
