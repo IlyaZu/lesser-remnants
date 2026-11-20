@@ -49,8 +49,11 @@ public class CombatColony extends CombatEntity {
         captain = empire.ai().shipCaptain();
         MissileBase mBase = missileBase();
         origNum = num = (int) colony.defense().bases();
-        missile = mBase.missile().warhead();
-        scatterPack = mBase.scatterPack() == null ?  null : mBase.scatterPack().warhead();
+        var missileTech = mBase.missile();
+        missile = new ShipWeaponMissile(missileTech, false, 3, missileTech.range*2, missileTech.speed+1);
+        var scatterPackTech = mBase.scatterPack();
+        scatterPack = scatterPackTech == null ?  null :
+            new ShipWeaponMissile(scatterPackTech, false, 3, scatterPackTech.range*2, scatterPackTech.speed+1);
         shield = colony.defense().missileShieldLevel();
         startingMaxHits = maxHits = mBase.maxHits();
         attackLevel = mBase.computerLevel();

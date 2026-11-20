@@ -18,14 +18,13 @@ package rotp.model.tech;
 
 import java.awt.Graphics2D;
 import rotp.model.colony.Colony;
-import rotp.model.colony.MissileBaseMissile;
 import rotp.model.combat.CombatEntity;
 import rotp.model.empires.Empire;
 import rotp.model.ships.ShipWeaponMissile;
 import rotp.ui.combat.ShipBattleUI;
 
 public final class TechMissileWeapon extends Tech {
-    public MissileBaseMissile baseMissile;
+    public int baseMissileCost;
     public String imageKey = "";
     private int damage = 0;
     public float speed = 1;
@@ -56,7 +55,7 @@ public final class TechMissileWeapon extends Tech {
                 power = 20;
                 shots = 2;  shots2 = 5;
                 range = 6;  range2 = 4;
-                baseMissile = new MissileBaseMissile(this, 27);
+                baseMissileCost = 27;
                 imageKey = "MISSILE_NUCLEAR";
                 break;
             case 1: // HYPER-V ROCKETS
@@ -67,7 +66,7 @@ public final class TechMissileWeapon extends Tech {
                 cost = 12;
                 shots = 2;  shots2 = 5;
                 range = 7;  range2 = 5;
-                baseMissile = new MissileBaseMissile(this, 38);
+                baseMissileCost = 38;
                 imageKey = "MISSILE_HYPER_V";
                 iconFilename = "TECH_HYPER-V_ROCKET";
                 break;
@@ -80,7 +79,7 @@ public final class TechMissileWeapon extends Tech {
                 computer = 1;
                 shots = 2;  shots2 = 5;
                 range = 7;  range2 = 5;
-                baseMissile = new MissileBaseMissile(this, 65);
+                baseMissileCost = 65;
                 imageKey = "MISSILE_HYPER_X";
                 iconFilename = "TECH_HYPER-X_ROCKET";
                 break;
@@ -93,7 +92,7 @@ public final class TechMissileWeapon extends Tech {
                 attacks = 5;
                 shots = 2;  shots2 = 5;
                 range = 7;  range2 = 5;
-                baseMissile = new MissileBaseMissile(this, 97);
+                baseMissileCost = 97;
                 imageKey = "MISSILE_SCATTER_PACK_V";
                 iconFilename = "TECH_SCATTER_PACK_V_MISSILE";
                 break;
@@ -106,7 +105,7 @@ public final class TechMissileWeapon extends Tech {
                 computer = 2;
                 shots = 2;  shots2 = 5;
                 range = 8;  range2 = 6;
-                baseMissile = new MissileBaseMissile(this, 70);
+                baseMissileCost = 70;
                 imageKey = "MISSILE_MERCULITE";
                 iconFilename = "TECH_MERCULITE_MISSILE";
                 break;
@@ -119,7 +118,7 @@ public final class TechMissileWeapon extends Tech {
                 computer = 3;
                 shots = 2;  shots2 = 5;
                 range = 9;  range2 = 7;
-                baseMissile = new MissileBaseMissile(this, 84);
+                baseMissileCost = 84;
                 imageKey = "MISSILE_STINGER";
                 iconFilename = "TECH_STINGER_MISSILE";
                 break;
@@ -133,7 +132,7 @@ public final class TechMissileWeapon extends Tech {
                 attacks = 7;
                 shots = 2;  shots2 = 5;
                 range = 8;  range2 = 6;
-                baseMissile = new MissileBaseMissile(this, 151);
+                baseMissileCost = 151;
                 imageKey = "MISSILE_SCATTER_PACK_VII";
                 iconFilename = "TECH_SCATTER_PACK_VII_MISSILE";
                 break;
@@ -146,7 +145,7 @@ public final class TechMissileWeapon extends Tech {
                 computer = 4;
                 shots = 2;  shots2 = 5;
                 range = 10;  range2 = 8;
-                baseMissile = new MissileBaseMissile(this, 108);
+                baseMissileCost = 108;
                 imageKey = "MISSILE_PULSON";
                 iconFilename = "TECH_PULSON_MISSILE";
                 break;
@@ -159,7 +158,7 @@ public final class TechMissileWeapon extends Tech {
                 computer = 5;
                 shots = 2;  shots2 = 5;
                 range = 10;  range2 = 9;
-                baseMissile = new MissileBaseMissile(this, 141);
+                baseMissileCost = 141;
                 imageKey = "MISSILE_HERCULAR";
                 iconFilename = "TECH_HERCULAR_MISSILE";
                 break;
@@ -172,7 +171,7 @@ public final class TechMissileWeapon extends Tech {
                 computer = 6;
                 shots = 2;  shots2 = 5;
                 range = 10;  range2 = 10; // modnar: correct missile range
-                baseMissile = new MissileBaseMissile(this, 162);
+                baseMissileCost = 162;
                 imageKey = "MISSILE_ZEON";
                 iconFilename = "TECH_ZEON_MISSILE";
                 break;
@@ -186,7 +185,7 @@ public final class TechMissileWeapon extends Tech {
                 attacks = 10;
                 shots = 2;  shots2 = 5;
                 range = 9;  range2 = 7; // modnar: correct missile range
-                baseMissile = new MissileBaseMissile(this, 162);
+                baseMissileCost = 162;
                 imageKey = "MISSILE_SCATTER_PACK_X";
                 iconFilename = "TECH_SCATTER_PACK_X_MISSILE";
                 break;
@@ -203,29 +202,23 @@ public final class TechMissileWeapon extends Tech {
     public float baseValue(Empire c) { return c.ai().scientist().baseValue(this); }
     @Override
     public float warModeFactor()           { return 2; }
-    public boolean isMissileBaseWeapon()    { return (baseMissile != null); }
     public float range()                   { return 0; }
     @Override
     public boolean isObsolete(Empire c) {
-        if (isMissileBaseWeapon()) {
-            if (attacks > 1)
-                return (c.tech().topBaseScatterPackTech() != null) && (typeSeq < c.tech().topBaseScatterPackTech().typeSeq);
-            else
-                return (c.tech().topBaseMissileTech() != null) && (typeSeq < c.tech().topBaseMissileTech().typeSeq);
-        }
-        return false;
+        if (attacks > 1)
+            return (c.tech().topBaseScatterPackTech() != null) && (typeSeq < c.tech().topBaseScatterPackTech().typeSeq);
+        else
+            return (c.tech().topBaseMissileTech() != null) && (typeSeq < c.tech().topBaseMissileTech().typeSeq);
     }
     @Override
     public void provideBenefits(Empire c) {
         super.provideBenefits(c);
-        if (isMissileBaseWeapon()) {
-            if (!isObsolete(c)) {
-                if (attacks > 1)
-                    c.tech().topBaseScatterPackTech(this);
-                else
-                    c.tech().topBaseMissileTech(this);
-                c.tech().updateMissileBase();
-            }
+        if (!isObsolete(c)) {
+            if (attacks > 1)
+                c.tech().topBaseScatterPackTech(this);
+            else
+                c.tech().topBaseMissileTech(this);
+            c.tech().updateMissileBase();
         }
         c.shipLab().addWeapon(new ShipWeaponMissile(this, false, shots, range, speed));
         c.shipLab().addWeapon(new ShipWeaponMissile(this, true, shots2, range2, speed2));

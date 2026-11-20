@@ -16,73 +16,71 @@
  */
 package rotp.model.tech;
 
-import rotp.model.colony.MissileBaseECM;
 import rotp.model.empires.Empire;
 import rotp.model.ships.ShipDesign;
 import rotp.model.ships.ShipECM;
 
 public final class TechECMJammer extends Tech {
     private int mark;
-    public MissileBaseECM baseECM;
+    public int baseECMCost;
 
     public TechECMJammer (int lv, int seq, boolean b, TechCategory c) {
         super(Tech.ECM_JAMMER, seq, lv, c, "ECMJAMMER_");
         free = b;
-        baseECM = new MissileBaseECM(this);
 
         switch(typeSeq) {
             case 0:
                 mark = 0;
-                baseECM.baseCost(0);
+                baseECMCost = 0;
                 break;
             case 1:
                 mark = 1;
-                baseECM.baseCost(62);
+                baseECMCost = 62;
                 iconFilename = "TECH_ECM_JAMMER_01";
                 break;
             case 2:
                 mark = 2;
-                baseECM.baseCost(69);
+                baseECMCost = 69;
                 iconFilename = "TECH_ECM_JAMMER_02";
                 break;
             case 3:
                 mark = 3;
-                baseECM.baseCost(76);
+                baseECMCost = 76;
                 iconFilename = "TECH_ECM_JAMMER_03";
                 break;
             case 4:
                 mark = 4;
-                baseECM.baseCost(84);
+                baseECMCost = 84;
                 iconFilename = "TECH_ECM_JAMMER_04";
                 break;
             case 5:
                 mark = 5;
-                baseECM.baseCost(91);
+                baseECMCost = 91;
                 iconFilename = "TECH_ECM_JAMMER_05";
                 break;
             case 6:
                 mark = 6;
-                baseECM.baseCost(98);
+                baseECMCost = 98;
                 iconFilename = "TECH_ECM_JAMMER_06";
                 break;
             case 7:
                 mark = 7;
-                baseECM.baseCost(105);
+                baseECMCost = 105;
                 iconFilename = "TECH_ECM_JAMMER_07";
                 break;
             case 8:
                 mark = 8;
-                baseECM.baseCost(112);
+                baseECMCost = 112;
                 iconFilename = "TECH_ECM_JAMMER_08";
                 break;
             case 9:
                 mark = 9;
-                baseECM.baseCost(120);
+                baseECMCost = 120;
                 iconFilename = "TECH_ECM_JAMMER_09";
                 break;
             case 10:
                 mark = 10;
-                baseECM.baseCost(127);
+                baseECMCost = 127;
                 iconFilename = "TECH_ECM_JAMMER_10";
                 break;
         }

@@ -669,19 +669,19 @@ public final class TechTree implements Base, Serializable {
     public MissileBase newMissileBase() {
         MissileBase base = new MissileBase();
         if (topArmorTech != null)
-            base.armor(topArmorTech().baseArmor);
+            base.armor(topArmorTech());
         if (topBaseMissileTech != null)
-            base.missile(topBaseMissileTech().baseMissile);
+            base.missile(topBaseMissileTech());
         if (topBaseScatterPackTech != null)
-            base.scatterPack(topBaseScatterPackTech().baseMissile);
+            base.scatterPack(topBaseScatterPackTech());
         if (topDeflectorShieldTech != null)
-            base.shield(topDeflectorShieldTech().baseShield);
+            base.shield(topDeflectorShieldTech());
         if (topBattleComputerTech != null)
-            base.computer(topBattleComputerTech().baseComputer);
+            base.computer(topBattleComputerTech());
         if (topECMJammerTech != null)
-            base.ecm(topECMJammerTech().baseECM);
+            base.ecm(topECMJammerTech());
         if (topMissileShieldTech != null)
-            base.missileShield(topMissileShieldTech().baseMissileShield);
+            base.missileShield(topMissileShieldTech());
         return base;
     }
     public float newMissileBaseCost() {

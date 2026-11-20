@@ -959,8 +959,8 @@ public final class Colony implements Base, IMappedObject, Serializable {
         int missileDmg = 0;
         if (empire().aggressiveWith(tr.empId())) {
             MissileBase base = defense().missileBase();
-            TechMissileWeapon scatter = base.scatterPack() == null ? null : base.scatterPack().tech();
-            TechMissileWeapon missile = defense().missileBase().missile().tech();
+            TechMissileWeapon scatter = base.scatterPack();
+            TechMissileWeapon missile = base.missile();
             if (scatter != null)
                 missileDmg = 3*max(missile.damage(), scatter.damage() * scatter.scatterAttacks());
             else

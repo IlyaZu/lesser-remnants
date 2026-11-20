@@ -1,6 +1,6 @@
 /*
  * Copyright 2015-2020 Ray Fowler
- * Modifications Copyright 2025 Ilya Zushinskiy
+ * Modifications Copyright 2025-2026 Ilya Zushinskiy
  * 
  * Licensed under the GNU General Public License, Version 3 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,56 +19,83 @@ package rotp.model.colony;
 import java.io.Serializable;
 import rotp.model.empires.Empire;
 import rotp.model.ships.ShipWeaponMissileType;
-import rotp.util.Base;
+import rotp.model.tech.Tech;
+import rotp.model.tech.TechArmor;
+import rotp.model.tech.TechBattleComputer;
+import rotp.model.tech.TechDeflectorShield;
+import rotp.model.tech.TechECMJammer;
+import rotp.model.tech.TechLibrary;
+import rotp.model.tech.TechMissileShield;
+import rotp.model.tech.TechMissileWeapon;
 
-public class MissileBase implements Base, Serializable {
+public class MissileBase implements Serializable {
     private static final long serialVersionUID = 1L;
     public static final float MINIMUM_COST = 120;
     public static final float BASE_HP = 50;
 
-    private MissileBaseArmor armor;
-    private MissileBaseMissile missile;
-    private MissileBaseMissile scatterPack;
-    private MissileBaseShield shield;
-    private MissileBaseComputer computer;
-    private MissileBaseECM ecm;
-    private MissileBaseMissileShield missileShield;
+    private String armorId;
+    private String missileId;
+    private String scatterPackId;
+    private String shieldId;
+    private String computerId;
+    private String ecmId;
+    private String missileShieldId;
 
-    public void armor(MissileBaseArmor m)                  { armor = m; }
-    public MissileBaseMissile missile()                    { return missile; }
-    public void missile(MissileBaseMissile m)              { missile = m; }
-    public MissileBaseMissile scatterPack()                { return scatterPack; }
-    public void scatterPack(MissileBaseMissile m)          { scatterPack = m; }
-    public void shield(MissileBaseShield m)                { shield = m; }
-    public void computer(MissileBaseComputer m)            { computer = m; }
-    public void ecm(MissileBaseECM m)                      { ecm = m; }
-    public void missileShield(MissileBaseMissileShield m)  { missileShield = m; }
+    private TechArmor armor()                      { return (TechArmor) tech(armorId); }
+    public void armor(TechArmor m)                 { armorId = m != null ? m.id() : null; }
+    public TechMissileWeapon missile()             { return (TechMissileWeapon) tech(missileId); }
+    public void missile(TechMissileWeapon m)       { missileId = m != null ? m.id() : null; }
+    public TechMissileWeapon scatterPack()         { return (TechMissileWeapon) tech(scatterPackId); }
+    public void scatterPack(TechMissileWeapon m)   { scatterPackId = m != null ? m.id() : null; }
+    private TechDeflectorShield shield()           { return (TechDeflectorShield) tech(shieldId); }
+    public void shield(TechDeflectorShield m)      { shieldId = m != null ? m.id() : null; }
+    private TechBattleComputer computer()          { return (TechBattleComputer) tech(computerId); }
+    public void computer(TechBattleComputer m)     { computerId = m != null ? m.id() : null; }
+    private TechECMJammer ecm()                    { return (TechECMJammer) tech(ecmId); }
+    public void ecm(TechECMJammer m)               { ecmId = m != null ? m.id() : null; }
+    private TechMissileShield missileShield()      { return (TechMissileShield) tech(missileShieldId); }
+    public void missileShield(TechMissileShield m) { missileShieldId = m != null ? m.id() : null; }
 
-    public float maxHits()        { return BASE_HP * armor.tech().hitsAdj; }
-    public int computerLevel()    { return computer.level() + 1; }  // attack level is computer + 1 for scanner
+    private Tech tech(String id) {
+        // Tech are not serialised (and probably shouldn't be)
+        // so they have to be re-fetched for use using ids.
+        return TechLibrary.current().tech(id);
+    }
+    
+    public float maxHits()        { return BASE_HP * armor().hitsAdj; }
+    public int computerLevel()    { return computer().mark + 1; }  // attack level is computer + 1 for scanner
     public int beamDefense()      { return 1; }
-    private int ecmLevel()        { return ecm == null ? 0 : ecm.level(); }
+    private int ecmLevel()        { return ecm() == null ? 0 : ecm().ecm(); }
     public int missileDefense()   { return beamDefense() + ecmLevel(); }
     public int bombDefense()      { return beamDefense() + ecmLevel(); }
     public float missileInterceptPct(ShipWeaponMissileType missile) {
-        return missileShield == null ? 0 : missileShield.interceptPct(missile);
+        if (missileShieldId == null) {
+            return 0;
+        }
+        
+        float pct = missileShield().baseBlockPct - (missileShield().baseBlockAdjPerLevel * missile.tech().level);
+        return Math.max(0, pct);
     }
     public float cost(Empire emp) {
         float cost = MINIMUM_COST;
-        if (armor != null)
-            cost += armor.cost(emp);
-        if (shield != null)
-            cost += shield.cost(emp);
-        if (missile != null)
-            cost += missile.cost(emp);
-        if (scatterPack != null)
-            cost += scatterPack.cost(emp);
-        if (missileShield != null)
-            cost += missileShield.cost(emp);
-        if (computer != null)
-            cost += computer.cost(emp);
-        if (ecm != null)
-            cost += ecm.cost(emp);
+        if (armorId != null)
+            cost += cost(emp, armor(), armor().baseArmorCost);
+        if (shieldId != null)
+            cost += cost(emp, shield(), shield().baseShieldCost);
+        if (missileId != null)
+            cost += cost(emp, missile(), missile().baseMissileCost);
+        if (scatterPackId != null)
+            cost += cost(emp, scatterPack(), scatterPack().baseMissileCost);
+        if (missileShieldId != null)
+            cost += cost(emp, missileShield(), missileShield().baseMissileShieldCost);
+        if (computerId != null)
+            cost += cost(emp, computer(), computer().baseComputerCost);
+        if (ecmId != null)
+            cost += cost(emp, ecm(), ecm().baseECMCost);
         return cost;
+    }
+    
+    private float cost(Empire empire, Tech tech, int baseCost) {
+        return tech.costMiniaturization(empire) * baseCost;
     }
 }
