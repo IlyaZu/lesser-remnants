@@ -30,8 +30,8 @@ import rotp.model.tech.TechMissileWeapon;
 
 public class MissileBase implements Serializable {
     private static final long serialVersionUID = 1L;
-    public static final float MINIMUM_COST = 120;
-    public static final float BASE_HP = 50;
+    private static final float MINIMUM_COST = 120;
+    private static final float BASE_HP = 50;
 
     private String armorId;
     private String missileId;
