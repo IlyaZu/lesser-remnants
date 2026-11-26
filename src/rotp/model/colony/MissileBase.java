@@ -31,7 +31,7 @@ import rotp.model.tech.TechMissileWeapon;
 public class MissileBase implements Serializable {
     private static final long serialVersionUID = 1L;
     private static final float MINIMUM_COST = 120;
-    private static final float BASE_HP = 50;
+    private static final float BASE_HP = 80;
 
     private String armorId;
     private String missileId;
@@ -64,7 +64,7 @@ public class MissileBase implements Serializable {
     
     public float maxHits()        { return BASE_HP * armor().hitsAdj; }
     public int computerLevel()    { return computer().mark + 1; }  // attack level is computer + 1 for scanner
-    public int beamDefense()      { return 1; }
+    public int beamDefense()      { return -2; }
     private int ecmLevel()        { return ecm() == null ? 0 : ecm().ecm(); }
     public int missileDefense()   { return beamDefense() + ecmLevel(); }
     public int bombDefense()      { return beamDefense() + ecmLevel(); }
