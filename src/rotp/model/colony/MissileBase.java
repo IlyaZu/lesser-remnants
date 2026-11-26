@@ -67,7 +67,7 @@ public class MissileBase implements Serializable {
     public int beamDefense()      { return -2; }
     private int ecmLevel()        { return ecm() == null ? 0 : ecm().ecm(); }
     public int missileDefense()   { return beamDefense() + ecmLevel(); }
-    public int bombDefense()      { return beamDefense() + ecmLevel(); }
+    public int bombDefense()      { return beamDefense(); }
     public float missileInterceptPct(ShipWeaponMissileType missile) {
         if (missileShieldId == null) {
             return 0;
