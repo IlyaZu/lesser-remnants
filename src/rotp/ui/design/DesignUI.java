@@ -1785,8 +1785,6 @@ public class DesignUI extends BasePanel {
             g.setColor(Color.black);
             g.setFont(narrowFont(16));
             String str = text("SHIP_DESIGN_DESCRIPTION_LABEL");
-            //int sw2 = g.getFontMetrics().stringWidth(s2);
-            //drawString(g,s2, x2+(w2-sw2)/2, y1);
             drawString(g,str, x2, y1);
             str = text("SHIP_DESIGN_TYPE_LABEL");
             int sw = g.getFontMetrics().stringWidth(str);
@@ -2061,8 +2059,6 @@ public class DesignUI extends BasePanel {
             g.setColor(Color.black);
             g.setFont(narrowFont(16));
             String str = text("SHIP_DESIGN_DESCRIPTION_LABEL");
-            //int sw2 = g.getFontMetrics().stringWidth(s2);
-            //drawString(g,s2, x2+(w2-sw2)/2, y1);
             drawString(g,str, x2, y1);
             str = text("SHIP_DESIGN_TYPE_LABEL");
             int sw = g.getFontMetrics().stringWidth(str);
