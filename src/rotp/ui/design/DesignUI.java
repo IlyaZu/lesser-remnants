@@ -279,31 +279,25 @@ public class DesignUI extends BasePanel {
         int x3 = scaled(50);
         int w3 = scaled(280);
         int y3 = scaled(70);
-        HelpUI.HelpSpec sp3 = helpUI.addBrownHelpText(x3, y3, w3, 2, text("SHIP_DESIGN_HELP_1B"));
+        HelpUI.HelpSpec sp3 = helpUI.addBrownHelpText(x3, y3, w3, 2, text("SHIP_DESIGN_HELP_1D"));
         sp3.setLine(x3+w3, y3+(sp3.height()/2), scaled(425), scaled(160));
         
         int x4 = scaled(20);
         int w4 = scaled(280);
         int y4 = scaled(130);
-        HelpUI.HelpSpec sp4 = helpUI.addBrownHelpText(x4, y4, w4, 2, text("SHIP_DESIGN_HELP_1C"));
+        HelpUI.HelpSpec sp4 = helpUI.addBrownHelpText(x4, y4, w4, 2, text("SHIP_DESIGN_HELP_1F"));
         sp4.setLine(x4+w4, scaled(173), scaled(440), scaled(173), scaled(460),scaled(178));
-        
-        int x5 = scaled(20);
-        int w5 = scaled(280);
-        int y5 = scaled(190);
-        HelpUI.HelpSpec sp5 = helpUI.addBrownHelpText(x5, y5, w5, 2, text("SHIP_DESIGN_HELP_1D"));
-        sp5.setLine(x5+w5, scaled(213), scaled(460), scaled(213), scaled(480), scaled(208));
         
         int x6 = scaled(50);
         int w6 = scaled(280);
         int y6 = scaled(250);
-        HelpUI.HelpSpec sp6 = helpUI.addBrownHelpText(x6, y6, w6, 2, text("SHIP_DESIGN_HELP_1E"));
+        HelpUI.HelpSpec sp6 = helpUI.addBrownHelpText(x6, y6, w6, 2, text("SHIP_DESIGN_HELP_1C"));
         sp6.setLine(x6+w6,scaled(265), scaled(440), scaled(265), scaled(490), scaled(230));
    
         int x7 = scaled(120);
         int w7 = scaled(280);
         int y7 = scaled(310);
-        HelpUI.HelpSpec sp7 = helpUI.addBrownHelpText(x7,y7,w7, 2, text("SHIP_DESIGN_HELP_1F"));
+        HelpUI.HelpSpec sp7 = helpUI.addBrownHelpText(x7,y7,w7, 2, text("SHIP_DESIGN_HELP_1K"));
         sp7.setLine(x7+w7, y7, scaled(490), scaled(250));
         
         int x8 = scaled(630);
@@ -315,25 +309,25 @@ public class DesignUI extends BasePanel {
         int x9 = scaled(730);
         int w9 = scaled(280);
         int y9 = scaled(120);
-        HelpUI.HelpSpec sp9 = helpUI.addBrownHelpText(x9,y9,w9, 2, text("SHIP_DESIGN_HELP_1H"));
+        HelpUI.HelpSpec sp9 = helpUI.addBrownHelpText(x9,y9,w9, 2, text("SHIP_DESIGN_HELP_3C"));
         sp9.setLine(x9, y9+(sp9.height()/2), scaled(665), scaled(181));
 
         int x10 = scaled(730);
         int w10 = scaled(280);
         int y10 = scaled(180);
-        HelpUI.HelpSpec sp10 = helpUI.addBrownHelpText(x10,y10,w10, 2, text("SHIP_DESIGN_HELP_1I"));
+        HelpUI.HelpSpec sp10 = helpUI.addBrownHelpText(x10,y10,w10, 2, text("SHIP_DESIGN_HELP_1J"));
         sp10.setLine(x10, y10+(sp10.height()/2), scaled(665), scaled(203));
 
         int x11 = scaled(730);
         int w11 = scaled(280);
         int y11 = scaled(240);
-        HelpUI.HelpSpec sp11 = helpUI.addBrownHelpText(x11,y11,w11, 2, text("SHIP_DESIGN_HELP_1J"));
+        HelpUI.HelpSpec sp11 = helpUI.addBrownHelpText(x11,y11,w11, 2, text("SHIP_DESIGN_HELP_1I"));
         sp11.setLine(x11, y11+(sp11.height()/2), scaled(665), scaled(225));
 
         int x12 = scaled(630);
         int w12 = scaled(280);
         int y12 = scaled(300);
-        HelpUI.HelpSpec sp12 = helpUI.addBrownHelpText(x12,y12,w12, 2, text("SHIP_DESIGN_HELP_1K"));
+        HelpUI.HelpSpec sp12 = helpUI.addBrownHelpText(x12,y12,w12, 2, text("SHIP_DESIGN_HELP_1H"));
         sp12.setLine(scaled(690), y12, scaled(665), scaled(250));
 
         if (!configPanel.shipDesign().active()) {
