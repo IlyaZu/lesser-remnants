@@ -1,6 +1,6 @@
 /*
  * Copyright 2015-2020 Ray Fowler
- * Modifications Copyright 2023-2025 Ilya Zushinskiy
+ * Modifications Copyright 2023-2026 Ilya Zushinskiy
  * 
  * Licensed under the GNU General Public License, Version 3 (the "License");
  * you may not use this file except in compliance with the License.
@@ -60,6 +60,7 @@ public final class ShipWeaponBiological extends ShipWeapon {
         int attack = source.attackLevel();
         float pct = (5 + attack - defense) / 10f;
         pct = max(.05f, pct);
+        float damageBonus = pct > 1.0 ? pct : 1.0f;
 
         float totalDamage = 0;
         for (int i=0;i<count;i++) {
@@ -67,7 +68,7 @@ public final class ShipWeaponBiological extends ShipWeapon {
             {
                 float currentDamage = roll(minDamage(), maxDamage());
                 currentDamage = max(0, currentDamage - target.empire.tech().antidoteLevel());
-                totalDamage += currentDamage;
+                totalDamage += currentDamage * damageBonus;
             }
         }
         if (totalDamage > 0)

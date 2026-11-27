@@ -1,6 +1,6 @@
 /*
  * Copyright 2015-2020 Ray Fowler
- * Modifications Copyright 2023-2025 Ilya Zushinskiy
+ * Modifications Copyright 2023-2026 Ilya Zushinskiy
  * 
  * Licensed under the GNU General Public License, Version 3 (the "License");
  * you may not use this file except in compliance with the License.
@@ -70,12 +70,13 @@ public final class ShipWeaponBeam extends ShipWeapon {
         int attack = source.attackLevel() + tech().computer;
         float hitPct = (5 + attack - defense) / 10f;
         hitPct = max(.05f, hitPct);
+        float damageBonus = hitPct > 1.0 ? hitPct : 1.0f;
 
         boolean successfullyHit = false;
         for (int i=0;i<count;i++) {
             if (random() < hitPct) {
                 successfullyHit = true;
-                float damage = roll(minDamage, maxDamage);
+                float damage = roll(minDamage, maxDamage) * damageBonus;
                 if (isStreamingWeapon())
                     damage = target.takeStreamingDamage(damage, shieldMod);
                 else
