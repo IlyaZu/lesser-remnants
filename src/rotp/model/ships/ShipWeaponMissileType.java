@@ -57,6 +57,7 @@ public class ShipWeaponMissileType extends ShipWeapon {
         int attack = source.attackLevel() + computerLevel();
         float hitPct = (5 + attack - defense) / 10f;
         hitPct = max(.05f, hitPct);
+        float damageBonus = hitPct > 1.0 ? hitPct : 1.0f;
 
         float totalDamage = 0;
         float damageLoss = damageLoss(source.distance);
@@ -65,11 +66,10 @@ public class ShipWeaponMissileType extends ShipWeapon {
         for (int i=0;i<count;i++) {
             if (random() <= hitPct) {
                 successfullyHit = true;
-                float damage = 0;
-                damage = roll(minDamage, maxDamage);
+                float damage = roll(minDamage, maxDamage);
 
                 // adjust dmg for missiles that lose strength as they travel
-                damage = max(0,damage-damageLoss);
+                damage = max(0,damage-damageLoss) * damageBonus;
                 damage = target.takeMissileDamage(damage, shieldMod);
                 totalDamage += damage;
             }
