@@ -1286,8 +1286,9 @@ public class DesignUI extends BasePanel {
             g.setColor(Color.black);
             int y4 = y3+rowH;
             int y5 = y4+rowH;
+            drawString(g,text("SHIP_DESIGN_SPEED_LABEL"), x1, y5);
             int y6 = y5+rowH;
-            drawString(g,text("SHIP_DESIGN_SPEED_LABEL"), x1, y6);
+            drawString(g,text("SHIP_DESIGN_COMBAT_SPEED_LABEL"), x1, y6);
             
             if (!des.active())
                 drawColorOptions(g, x1, y6, w-s20, rowH);
@@ -1357,16 +1358,19 @@ public class DesignUI extends BasePanel {
             g.setColor(darkestBrown);
             str = text("SHIP_DESIGN_SPEED_VALUE", (int)des.warpSpeed());
             sw = g.getFontMetrics().stringWidth(str);
+            drawString(g,str, x2-s20-sw, y5);
+            str = ""+ des.combatSpeed();
+            sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x2-s20-sw, y6);
 
             // right side
             g.setColor(Color.black);
             g.setFont(narrowFont(17));
             drawString(g,text("SHIP_DESIGN_HIT_POINTS_LABEL"), x2+s10, y2);
-            drawString(g,text("SHIP_DESIGN_ATTACK_LEVEL_LABEL"), x2+s10, y3);
-            drawString(g,text("SHIP_DESIGN_BEAM_DEF_LABEL"), x2+s10, y4);
-            drawString(g,text("SHIP_DESIGN_MISSILE_DEF_LABEL"), x2+s10, y5);
-            drawString(g,text("SHIP_DESIGN_COMBAT_SPEED_LABEL"), x2+s10, y6);
+            drawString(g,text("SHIP_DESIGN_SHIELD_TITLE"), x2+s10, y3);
+            drawString(g,text("SHIP_DESIGN_ATTACK_LEVEL_LABEL"), x2+s10, y4);
+            drawString(g,text("SHIP_DESIGN_BEAM_DEF_LABEL"), x2+s10, y5);
+            drawString(g,text("SHIP_DESIGN_MISSILE_DEF_LABEL"), x2+s10, y6);
 
             // draw right side values
             int x3 = x+w-s20;
@@ -1375,16 +1379,16 @@ public class DesignUI extends BasePanel {
             str = ""+(int)des.hits();
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x3-sw, y2);
-            str = ""+ des.attackLevel();
+            str = ""+ (int)des.shieldLevel();
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x3-sw, y3);
-            str = ""+des.beamDefense();
+            str = ""+ des.attackLevel();
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x3-sw, y4);
-            str = ""+des.missileDefense();
+            str = ""+ des.beamDefense();
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x3-sw, y5);
-            str = ""+ des.combatSpeed();
+            str = ""+ des.missileDefense();
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x3-sw, y6);
 
