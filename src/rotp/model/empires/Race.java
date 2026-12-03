@@ -58,7 +58,6 @@ public class Race implements Base, Serializable {
     public String description1, description2, description3;
     public String directoryName;
     public String laboratoryKey, embassyKey, councilKey;
-    public String holographKey;
     public String diplomatKey;
     public String scientistKey;
     public String soldierKey;
@@ -281,7 +280,6 @@ public class Race implements Base, Serializable {
     public BufferedImage gnnHost()            { return currentFrame(gnnHostKey); }
     public BufferedImage laboratory()         { return currentFrame(laboratoryKey);  }
     public BufferedImage embassy()            { return currentFrame(embassyKey);  }
-    public BufferedImage holograph()          { return currentFrame(holographKey);  }
     public BufferedImage setupImage()         { return currentFrame(setupImageKey);  }
     public BufferedImage spyMugshotQuiet()    { return currentFrame(spyFaceKey, notTalking);  }
     public BufferedImage soldierMugshot()     { return currentFrame(soldierFaceKey, notTalking);  }

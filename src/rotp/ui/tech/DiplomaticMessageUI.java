@@ -16,9 +16,7 @@
  */
 package rotp.ui.tech;
 
-import java.awt.AlphaComposite;
 import java.awt.Color;
-import java.awt.Composite;
 import java.awt.GradientPaint;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -67,7 +65,6 @@ public class DiplomaticMessageUI extends FadeInPanel implements MouseListener, M
 
     private int talkTimeMs = 5000;
     private long startTimeMs;
-    private float holoPct = 0f;
     private boolean hasSpoken = false;
     private boolean mouseSet = false;
 
@@ -160,14 +157,11 @@ public class DiplomaticMessageUI extends FadeInPanel implements MouseListener, M
 
         Race diploRace = diplomatEmpire.race();
         BufferedImage labImg = diploRace.embassy();
-        BufferedImage holoImg = diploRace.holograph();
         Image raceImg = talking ? diploRace.diplomatTalking() : diploRace.diplomatQuiet();
 
         int w = getWidth();
         int h = getHeight();
 
-        int w0 = labImg.getWidth();
-        int h0 = labImg.getHeight();
         //  location of flag
         int fW = scaled(diploRace.flagW);
         int fH = scaled(diploRace.flagH);
@@ -209,16 +203,6 @@ public class DiplomaticMessageUI extends FadeInPanel implements MouseListener, M
         g.setClip(boxX+boxW, boxY-topPad, hPad, topPad);
         g.fillRect(boxX+boxW, boxY-topPad, hPad,topPad);
         g.setClip(null);
-        // draw oscillating holograph
-        if (holoImg != null) {
-            Composite prevComposite = g.getComposite();
-            float fluxPct = (holoPct % 1) / 2;
-            fluxPct = (fluxPct <= 0.25) ?  1 - fluxPct : 0.5f + fluxPct;
-            AlphaComposite ac = AlphaComposite.getInstance(AlphaComposite.SRC_OVER, fluxPct);
-            g.setComposite(ac);
-            g.drawImage(holoImg, w, 0, 0, h, 0, 0, w0, h0, null);
-            g.setComposite(prevComposite);
-        }
 
         // draw flag
         g.drawImage(flag, fX, fY, fW, fH, null);
@@ -495,7 +479,6 @@ public class DiplomaticMessageUI extends FadeInPanel implements MouseListener, M
             return;
 
         advanceFade();
-        holoPct += .1;
         if (!stillFading()) {
             if (!hasSpoken) {
                 hasSpoken = true;

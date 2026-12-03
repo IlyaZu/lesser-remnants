@@ -228,7 +228,6 @@ public class DiscoverTechUI extends FadeInPanel implements MouseListener, MouseM
         Image techImg = tech.image();
         Image raceImg;
         BufferedImage labImg;
-        BufferedImage holoImg;
         boolean talking = (System.currentTimeMillis() - startTimeMs) < talkTimeMs;
         Empire pl = player();
         
@@ -238,20 +237,16 @@ public class DiscoverTechUI extends FadeInPanel implements MouseListener, MouseM
         switch(background) {
             case BACKGROUND_ALIEN_LAB:
                 labImg = sourceEmpire.race().laboratory();
-                holoImg = sourceEmpire.race().holograph();
                 break;
             case BACKGROUND_DERELICT:
                 labImg = currentFrame("DERELICT_SHIP");
-                holoImg = null;
                 break;
             case BACKGROUND_RUINS:
                 labImg = currentFrame(system.ruinsKey());
-                holoImg = null;
                 break;
             case BACKGROUND_LABORATORY:
             default:
                 labImg = pl.race().laboratory();
-                holoImg = pl.race().holograph();
                 break;
         }
         switch(view) {
@@ -277,9 +272,6 @@ public class DiscoverTechUI extends FadeInPanel implements MouseListener, MouseM
         int fW = scaled(448);
         int fH = scaled(280);
         g.drawImage(labImg, 0, 0, w, h, null);
-        if (holoImg != null) {
-            //g.drawImage(holoImg, 0, 0, w, h, null);
-        }
         if (techImg != null) {
             Composite prevComposite = g.getComposite();
             float fluxPct = holoPct;
