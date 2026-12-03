@@ -299,7 +299,6 @@ public class NewShipTemplate implements Base {
         // ail: removed leftovers. The impact isn't minor at all. Even at a weight of 0 they usually crammed in the max-level ECM, leaving much less space for weapons
         // branches made in the ugly way for clarity
         // specials will be skipped for smaller hulls in the early game, bringing a bit more allowance to the second fitting
-        //ArrayList<ShipSpecial> specials;
         SortedMap<Float, ShipSpecial> specials;
         
         switch (role) {
@@ -646,8 +645,6 @@ public class NewShipTemplate implements Base {
                 if(bomber)
                     currentScore /= 5;
             }
-            //ail: removed division by size otherwise bigger and better stuff will never be used because other stuff just miniaturizes more
-            //currentScore /= spec.space(d);
             //if we put stuff with 0 score, we end up with tinies and auto-repair
             if(currentScore > 0)
                 specials.put(currentScore, spec);
