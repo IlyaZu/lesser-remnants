@@ -625,7 +625,7 @@ public final class RacesMilitaryUI extends BasePanel implements MouseListener, M
         val = view.armorKnown() ? str((int)d.hits()) : unk;
         sw = g.getFontMetrics().stringWidth(val);
         drawString(g,val, x+w-sw-s10, y1);
-        val =  view.shieldKnown() ? str((int)d.shieldLevel()) : unk;
+        val =  view.shieldKnown() ? str(d.shieldLevel()) : unk;
         sw = g.getFontMetrics().stringWidth(val);
         drawString(g,val, x+w-sw-s10, y2);
         val = str(d.warpSpeed());

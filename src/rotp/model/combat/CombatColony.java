@@ -39,7 +39,7 @@ public class CombatColony extends CombatEntity {
     public boolean colonyDestroyed = false;
     private float startingPop = 0;
     private float startingFactories = 0;
-    private float planetaryShieldLevel = 0;
+    private int planetaryShieldLevel = 0;
     private boolean usingAI = true;
     public CombatColony(Colony col, CombatManager m) {
         mgr = m;

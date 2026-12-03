@@ -1373,7 +1373,7 @@ public class DesignUI extends BasePanel {
             str = ""+(int)des.hits();
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x3-sw, y2);
-            str = ""+ (int)des.shieldLevel();
+            str = ""+ des.shieldLevel();
             sw = g.getFontMetrics().stringWidth(str);
             drawString(g,str, x3-sw, y3);
             str = ""+ des.attackLevel();

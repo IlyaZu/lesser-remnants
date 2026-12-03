@@ -94,7 +94,7 @@ public class CombatMonster extends CombatShip {
                 captian, manager);
     }
     
-    private CombatMonster(int count, float hits, float shield,
+    private CombatMonster(int count, float hits, int shield,
             int attack, int beamDefense, int missileDefense,
             int move, int initiative,
             List<WeaponGroup> weaponGroups, List<ShipSpecial> specials,
