@@ -186,7 +186,7 @@ public class NewShipTemplate implements Base {
         float antiDote = 0;
         float avgECM = 0;
         float avgHP = 0;
-        float bestSHD = 0;
+        int bestSHD = 0;
         float longRangePct = 0;
         float totalCost = 0;
         float nonMissileTotal = 0.0f;

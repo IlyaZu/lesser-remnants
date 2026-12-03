@@ -54,7 +54,7 @@ public abstract class CombatEntity implements Base {
     public int attackLevel = 0;
     public int missileDefense = 0;
     public int beamDefense = 0;
-    public float shield = 0;
+    public int shield = 0;
     public float startingMaxHits = 1;
     public float maxHits = 1;
     public float hits = 0;

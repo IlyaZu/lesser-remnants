@@ -461,7 +461,7 @@ public final class ShipDesign extends Design {
             lvl += spec.attackBonus();
         return lvl;
     }
-    public float shieldLevel() { return shield().level(); }
+    public int shieldLevel() { return shield().level(); }
     public int combatSpeed() {
         int speed = maneuver().combatSpeed();
         for (int i=0;i<maxSpecials();i++)

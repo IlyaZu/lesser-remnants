@@ -64,7 +64,7 @@ public class CombatShip extends CombatEntity {
     private final Image image;
     private final String name;
     
-    public CombatShip(int count, float hits, float shield,
+    public CombatShip(int count, float hits, int shield,
             int attack, int beamDefense, int missileDefense,
             int move, int initiative,
             List<WeaponGroup> weaponGroups, List<ShipSpecial> specials,
