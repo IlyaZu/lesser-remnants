@@ -154,7 +154,6 @@ public enum RaceFactory implements Base {
         if (key.equalsIgnoreCase("council"))          { r.councilKey = value; return; }
         if (key.equalsIgnoreCase("lab"))              { r.laboratoryKey = value; return; }
         if (key.equalsIgnoreCase("embassy"))          { r.embassyKey = value; return; }
-        if (key.equalsIgnoreCase("holograph"))        { r.holographKey = value; return; }
         if (key.equalsIgnoreCase("diplomat"))         { r.diplomatKey = value; return; }
         if (key.equalsIgnoreCase("scientist"))        { r.scientistKey = value; return; }
         if (key.equalsIgnoreCase("trooper"))          { r.soldierKey = value; return; }
